@@ -56,3 +56,6 @@ footer{background:#14142b;color:#d8d8e8;padding:34px 18px}footer a{color:#fff}.f
 #detailView h1{font-size:clamp(24px,4vw,38px);line-height:1.12;margin:6px 0 10px}
 #detailView .heart{position:static;box-shadow:none;border:2px solid var(--line)}
 .relgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+
+.badge.deal{background:#111;color:#ffe45e}.dealofday{background:linear-gradient(90deg,#fff3cd,#ffe0ec);border:2px solid #111;border-radius:14px;padding:14px 16px;margin:12px 0}
+.nlform{display:flex;gap:8px;flex-wrap:wrap}.nlform input{flex:1;min-width:220px;padding:12px;border:2px solid var(--line,#ddd);border-radius:10px;font-size:16px}
