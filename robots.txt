@@ -1,14 +1,7 @@
-# Trendiplace — staged 2026-12-12, deploy to site root with sitemap.xml
 User-agent: *
 Allow: /
-# Staged / non-public surfaces (keep out until deployed + noindex removed by decision)
-Disallow: /hubs/
 Disallow: /trust-center.html
 Disallow: /customer-request.html
 Disallow: /provider-onboarding.html
-Disallow: /cities/
-# Internal/build artifacts if ever uploaded by mistake
-Disallow: /deals-review-queue.txt
-Disallow: /DEPLOY-README.txt
 
 Sitemap: https://trendiplace.com/sitemap.xml

@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- LIVE indexable URLs only, 2026-12-12. Hash routes (#/product, #/deals, #/brand) excluded: fragments are not indexable URLs. Staged hubs/trust excluded until deployed and noindex removed. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://trendiplace.com/</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://trendiplace.com/products.html</loc><lastmod>2026-12-12</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://trendiplace.com/newsletter.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://trendiplace.com/about.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://trendiplace.com/disclosure.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
-  <url><loc>https://trendiplace.com/posts/birth-month-glass-flower-bouquet.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/dossier-ambery-saffron-50ml.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/honeydew-labs-hypochlorous-spray.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/hot-cocoa-gift-set.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/lego-pokemon-charizard-jolteon-72167.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/ninja-creami-7-in-1-sage.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/plaud-one-ai-earbuds.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/samsung-galaxy-buds4-pro.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/shark-depuffi-facial-device.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://trendiplace.com/posts/tonies-toniebox2-bluey.html</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://trendiplace.com/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/products.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/newsletter.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/about.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/disclosure.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/index.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/best-deals.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/gifts-finds.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/beauty-skin.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/toys-kids.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/home-kitchen.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/hubs/tech-audio.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/birth-month-glass-flower-bouquet.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/dossier-ambery-saffron-50ml.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/honeydew-labs-hypochlorous-spray.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/hot-cocoa-gift-set.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/lego-pokemon-charizard-jolteon-72167.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/ninja-creami-7-in-1-sage.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/plaud-one-ai-earbuds.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/samsung-galaxy-buds4-pro.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/shark-depuffi-facial-device.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://trendiplace.com/posts/tonies-toniebox2-bluey.html</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
