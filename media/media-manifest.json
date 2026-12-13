@@ -1,0 +1,74 @@
+{
+  "generated": "2026-12-12",
+  "policy": "Photo/video enters a product preview only with rights=verified and evidence recorded here. Default is owned category artwork, labeled as category preview, never presented as the product.",
+  "owned_media": [
+    {
+      "file": "media/trendi-banner.jpg",
+      "kind": "image",
+      "rights": "owned",
+      "source": "Owner Trendiplace banner artwork in workspace, resized 1200x675"
+    },
+    {
+      "file": "media/trendi-hero-loop.mp4",
+      "kind": "video",
+      "rights": "owned",
+      "source": "Generated in this packet (PIL frames + ffmpeg), brand animation, no product depiction"
+    },
+    {
+      "file": "media/category-beauty-skin.svg",
+      "kind": "image",
+      "rights": "owned",
+      "source": "Generated SVG category artwork in this packet",
+      "category": "Beauty & Skin"
+    },
+    {
+      "file": "media/category-gifts-finds.svg",
+      "kind": "image",
+      "rights": "owned",
+      "source": "Generated SVG category artwork in this packet",
+      "category": "Gifts & Finds"
+    },
+    {
+      "file": "media/category-home-kitchen.svg",
+      "kind": "image",
+      "rights": "owned",
+      "source": "Generated SVG category artwork in this packet",
+      "category": "Home & Kitchen"
+    },
+    {
+      "file": "media/category-toys-kids.svg",
+      "kind": "image",
+      "rights": "owned",
+      "source": "Generated SVG category artwork in this packet",
+      "category": "Toys & Kids"
+    },
+    {
+      "file": "media/category-tech-audio.svg",
+      "kind": "image",
+      "rights": "owned",
+      "source": "Generated SVG category artwork in this packet",
+      "category": "Tech & Audio"
+    }
+  ],
+  "removed_unverified_hotlinks": "12 catalog card images + 10 post images + og:image hotlinks (seller/editorial CDNs) replaced with owned category artwork until seller/affiliate permission or affiliate-program image rights are documented per product.",
+  "per_product_pipeline": {
+    "fields": [
+      "slug",
+      "kind: image|video",
+      "src",
+      "rights: verified",
+      "basis: seller-permission|affiliate-program|owned|licensed",
+      "evidence_url",
+      "checked_date",
+      "alt"
+    ],
+    "activation": "Add data-media-src, data-media-kind, data-media-rights=verified, data-media-alt to the card; media.js lazy-loads it near viewport; video plays on hover/focus only, never autoplay, respects prefers-reduced-motion."
+  },
+  "coverage": {
+    "catalog_cards": 225,
+    "category_artwork": 225,
+    "verified_product_photos": 0,
+    "verified_product_videos": 0,
+    "brand_video": 1
+  }
+}
