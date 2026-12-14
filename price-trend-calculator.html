@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Trend Calculator — Trendiplace</title>
+<meta name="description" content="Free Trendiplace price trend calculator: estimate resale price ranges 7, 30, and 90 days out from retail price, current resale, sellout speed, restock likelihood, category, condition, and supply. Estimate only, not a guarantee.">
+<link rel="canonical" href="https://trendiplace.com/price-trend-calculator.html">
+<style>
+:root{color-scheme:dark;--bg:#11101d;--panel:#1d1a33;--panel2:#26223f;--text:#fff;--muted:#d8d5ee;--border:#4b4570;--accent:#ffb020;--good:#39d98a;--bad:#ff7a7a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:#ffd166}
+:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+.ux-nav{background:#12101f;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ux-nav .ux-logo{color:#fff;font-weight:900;text-decoration:none;margin-right:8px}
+.ux-nav a.navlink{color:#fff;background:#26223f;border:1px solid #4b4570;border-radius:999px;padding:9px 14px;text-decoration:none;font-weight:700}
+.ux-nav a[aria-current="page"]{background:#fff;color:#17142b}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.4rem 0}
+.lede{color:var(--muted);font-size:1.08rem;max-width:760px}
+.free{display:inline-block;background:#123524;border:1px solid #2e7d52;border-radius:999px;padding:6px 14px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--border);background:#12101f;color:#fff;padding:10px 12px;font-size:1rem}
+.help{color:var(--muted);font-size:.9rem;margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{min-height:46px;border-radius:999px;border:1px solid var(--border);background:var(--panel2);color:#fff;padding:10px 16px;font-weight:800;cursor:pointer}
+button:hover,button:focus{background:#3a3464}
+button.primary{background:linear-gradient(90deg,#ff5a8a,#8b5cf6);border:0;width:100%;margin-top:20px;font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.9rem}
+.big{font-size:1.35rem;font-weight:900}
+.up{color:var(--good)}.down{color:var(--bad)}.flat{color:var(--accent)}
+.meter{height:12px;background:#12101f;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.meter>div{height:100%;background:linear-gradient(90deg,#ffb020,#39d98a)}
+.small{color:var(--muted);font-size:.92rem}
+details{margin-top:18px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
+code{background:#12101f;padding:2px 6px;border-radius:6px}
+footer{max-width:1080px;margin:auto;padding:0 16px 36px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.ux-nav a.navlink{flex:1 1 42%;text-align:center}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<nav class="ux-nav" aria-label="Trendiplace"><a class="ux-logo" href="index.html">Trendiplace 🌈</a><a class="navlink" href="index.html">🏠 Home</a><a class="navlink" href="products.html">🛍️ Shop finds</a><a class="navlink" href="demand-boards.html">🔥 Demand Boards</a><a class="navlink" href="resale-waitlist.html">♻️ Sell / Want list</a><a class="navlink" href="partners.html">🤝 Brands &amp; Creators</a><a class="navlink" href="price-trend-calculator.html" aria-current="page">📈 Price Trends</a></nav>
+<main>
+<p class="free">Free to use — no account, no fee</p>
+<h1>Price trend calculator</h1>
+<p class="lede">Estimate where a scarce product's resale price may go in 7, 30, and 90 days. The formula is shown in the open, same as our demand boards: retail price, resale price, markup, and the drivers behind the estimate.</p>
+<p class="small"><strong>Estimate only.</strong> This is not a guarantee, appraisal, or financial advice. Resale prices can move fast on restocks, reprints, fakes, condition, fees, shipping, and demand changes. Always check current sold prices before buying or selling.</p>
+
+<div class="presets" aria-label="Sample presets">
+<button type="button" data-preset="pokemon">Sample: Pokémon 30th ETB</button>
+<button type="button" data-preset="needoh">Sample: NeeDoh Knittens</button>
+<button type="button" data-preset="wicket">Sample: LEGO Wicket</button>
+</div>
+<p class="small" id="preset-note">Samples use dated board signals from Dec 2026. Sellout, restock, and supply settings are sample assumptions you can change.</p>
+
+<div class="grid">
+<section class="card" aria-labelledby="inputs-heading">
+<h2 id="inputs-heading">Your inputs</h2>
+<form id="calc-form">
+<label for="retail">Retail price ($)</label>
+<input id="retail" name="retail" type="number" min="0.01" step="0.01" value="49.99" required>
+<label for="resale">Current resale price ($)</label>
+<input id="resale" name="resale" type="number" min="0.01" step="0.01" value="118.92" required>
+<div class="help">Use a current sold price or a realistic listing you could actually buy at, not the highest asking price.</div>
+<label for="days">Days since drop / release</label>
+<input id="days" name="days" type="number" min="0" max="3650" step="1" value="10" required>
+<label for="sellout">Sellout speed</label>
+<select id="sellout" name="sellout">
+<option value="minutes">Sold out in minutes</option>
+<option value="hours" selected>Sold out in hours / restock waves gone fast</option>
+<option value="day">Sold out same day</option>
+<option value="days">Sold out over several days</option>
+<option value="available">Still available at retail</option>
+</select>
+<label for="restock">Restock / reprint likelihood: <span id="restock-out">40%</span></label>
+<input id="restock" name="restock" type="range" min="0" max="100" step="5" value="40">
+<div class="help">0% = retiring / no reprint expected. 100% = restock or reprint is basically certain.</div>
+<label for="category">Category</label>
+<select id="category" name="category">
+<option value="tcg" selected>Sealed trading cards</option>
+<option value="lego">Retiring LEGO / building sets</option>
+<option value="toys">Limited toys / squish / blind box</option>
+<option value="sneakers">Limited sneakers / streetwear</option>
+<option value="collectibles">Collectibles / numbered editions</option>
+<option value="beauty">Limited beauty</option>
+<option value="other">Other scarce product</option>
+</select>
+<label for="condition">Condition</label>
+<select id="condition" name="condition">
+<option value="sealed" selected>Sealed / mint in box</option>
+<option value="new">New, opened box</option>
+<option value="likenew">Like new</option>
+<option value="used">Used</option>
+</select>
+<label for="supply">Supply in the wild</label>
+<select id="supply" name="supply">
+<option value="veryscarce">Very scarce — few listings</option>
+<option value="scarce" selected>Scarce — limited listings</option>
+<option value="moderate">Moderate — steady listings</option>
+<option value="plentiful">Plentiful — many listings</option>
+</select>
+<button class="primary" type="submit">Calculate price trend</button>
+</form>
+</section>
+
+<section class="card" aria-labelledby="results-heading">
+<h2 id="results-heading">Estimated trend</h2>
+<div id="results" aria-live="polite"></div>
+</section>
+</div>
+
+<details>
+<summary><strong>How the formula works — transparent, capped, no black box</strong></summary>
+<p>We model the <em>premium over retail</em>, not the whole price, because scarce-product resale usually rises or falls toward retail when supply returns.</p>
+<ol>
+<li><code>premium = current resale − retail</code>; <code>markup = premium ÷ retail</code>.</li>
+<li><code>pressure = 0.45×sellout + 0.35×supply + category − 0.90×restock likelihood</code>, where sellout scores minutes 1.0, hours 0.7, same day 0.4, several days 0.1, still available −0.3; supply scores very scarce 0.8, scarce 0.5, moderate 0, plentiful −0.5; category adds sealed cards 0.35, retiring LEGO 0.25, collectibles 0.20, sneakers 0.15, limited toys 0.10, other 0.05, beauty 0.</li>
+<li>Age cooling: pressure is reduced by up to 0.15 as days since drop pass 90, because early hype usually cools unless supply stays scarce.</li>
+<li><code>30-day drift = clamp(pressure, −35%, +35%)</code>. Future premium = <code>premium × exp(drift × days÷30)</code>, with the premium multiplier capped between 0.20× and 2.00× so one input cannot produce a fantasy price.</li>
+<li>If current resale is at or below retail, the negative premium instead decays toward retail, with a small scarcity recovery when pressure is positive — retiring sets can recover, plentiful stock cannot.</li>
+<li>Condition retention per 30 days: sealed 100%, new opened 95%, like new 90%, used 82%. Predicted price = <code>retail + future premium × retention</code>, floored at 50% of retail.</li>
+<li>Ranges widen with horizon and uncertainty. Confidence is capped at 85% — anyone promising certainty on resale prices is selling something.</li>
+</ol>
+<p class="small">Fees, shipping, taxes, authentication, and platform cuts are not included. A predicted resale price is not profit.</p>
+</details>
+</main>
+<footer>
+<p>Trendiplace is partnered with MOVEBERS. Demand boards are not listings. Joining the waitlist is free and guarantees no item, price, seller spot, or date.</p>
+<p><a href="demand-boards.html">Demand Boards</a> · <a href="resale-waitlist.html">Sell / Want list</a> · <a href="partners.html">Brands &amp; Creators</a> · <a href="legal-not-verified.html">NOT VERIFIED legal</a></p>
+</footer>
+<script>
+"use strict";
+const SELLOUT={minutes:1.0,hours:0.7,day:0.4,days:0.1,available:-0.3};
+const SUPPLY={veryscarce:0.8,scarce:0.5,moderate:0,plentiful:-0.5};
+const CATEGORY={tcg:0.35,lego:0.25,toys:0.10,sneakers:0.15,collectibles:0.20,beauty:0,other:0.05};
+const CATEGORY_CONF={tcg:10,lego:9,collectibles:7,sneakers:6,toys:5,other:3,beauty:3};
+const RETENTION={sealed:1,new:0.95,likenew:0.90,used:0.82};
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+function predict(input){
+  const retail=+input.retail,resale=+input.resale,days=+input.days,restock=+input.restock/100;
+  const premium=resale-retail;
+  const markup=retail>0?premium/retail:0;
+  const ageCooling=clamp((days-90)/365,0,1)*0.15;
+  const pressure=0.45*SELLOUT[input.sellout]+0.35*SUPPLY[input.supply]+CATEGORY[input.category]-0.90*restock-ageCooling;
+  const drift=clamp(pressure,-0.35,0.35);
+  let confidence=52+CATEGORY_CONF[input.category]+(input.sellout==="available"?-8:6)+(input.supply==="moderate"?4:0)-Math.round(Math.abs(restock-0.5)*12)-(days<3?8:0);
+  confidence=clamp(confidence,35,85);
+  const horizons=[7,30,90].map(h=>{
+    const retention=Math.pow(RETENTION[input.condition],h/30);
+    let futurePremium;
+    if(premium>0){futurePremium=premium*clamp(Math.exp(drift*h/30),0.20,2.00);}
+    else{const decay=clamp(0.15+pressure*0.5,0.02,0.60);futurePremium=premium*Math.exp(-decay*h/30)+Math.min(retail*0.25,retail*clamp(pressure,0,0.35)*0.08*(h/30));}
+    const mid=Math.max(retail*0.5,retail+(futurePremium>0?futurePremium*retention:futurePremium));
+    const width=(0.10+(1-confidence/100)*0.22)*(h===7?0.55:h===30?1:1.55);
+    return {days:h,mid,low:Math.max(0,mid*(1-width)),high:mid*(1+width),markup:(mid-retail)/retail};
+  });
+  const change30=(horizons[1].mid-resale)/resale;
+  const direction=change30>0.03?"up":change30<-0.03?"down":"flat";
+  const drivers=[];
+  drivers.push(restock>=0.65?"High restock likelihood pulls the premium toward retail.":restock<=0.2?"Low restock likelihood helps the premium hold.":"Restock risk is meaningful but not decisive.");
+  drivers.push(SELLOUT[input.sellout]>=0.7?"Fast sellout signals demand stronger than launch supply.":SELLOUT[input.sellout]<0?"Still available at retail caps resale upside.":"Sellout speed is a moderate demand signal.");
+  drivers.push(SUPPLY[input.supply]>=0.5?"Scarce supply supports the premium.":SUPPLY[input.supply]<0?"Plentiful listings pressure sellers to compete on price.":"Supply looks balanced.");
+  if(ageCooling>0)drivers.push("Age cooling is applied because the drop is no longer new.");
+  if(input.condition!=="sealed")drivers.push("Condition retention reduces the future premium versus sealed/mint.");
+  return {retail,resale,premium,markup,pressure,drift,confidence,horizons,direction,change30,drivers};
+}
+const money=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>(v>=0?"+":"")+(v*100).toFixed(1)+"%";
+function render(){
+  const input={retail:document.getElementById("retail").value,resale:document.getElementById("resale").value,days:document.getElementById("days").value,sellout:document.getElementById("sellout").value,restock:document.getElementById("restock").value,category:document.getElementById("category").value,condition:document.getElementById("condition").value,supply:document.getElementById("supply").value};
+  const r=predict(input);
+  const arrow=r.direction==="up"?"▲ Trending up":r.direction==="down"?"▼ Trending down":"◆ Roughly flat";
+  document.getElementById("results").innerHTML=
+    `<p class="big ${r.direction}">${arrow}</p>
+     <p>Current markup: <strong>${pct(r.markup)}</strong> (${money(r.premium)} over retail). Model drift: <strong>${pct(r.drift)} premium per 30 days</strong>, capped at ±35%.</p>
+     <p>Confidence: <strong>${r.confidence}%</strong> <span class="small">(capped at 85% — resale is never certain)</span></p>
+     <div class="meter" aria-hidden="true"><div style="width:${r.confidence}%"></div></div>
+     <table><thead><tr><th>Horizon</th><th>Predicted range</th><th>Midpoint</th><th>Markup at midpoint</th></tr></thead><tbody>
+     ${r.horizons.map(h=>`<tr><td>${h.days} days</td><td>${money(h.low)} – ${money(h.high)}</td><td><strong>${money(h.mid)}</strong></td><td>${pct(h.markup)}</td></tr>`).join("")}
+     </tbody></table>
+     <h3>Why</h3><ul>${r.drivers.map(d=>`<li>${d}</li>`).join("")}</ul>
+     <p class="small">Estimate only, before fees/shipping/taxes. Not a guarantee or financial advice. Check sold prices, restock news, and condition before you buy or sell.</p>`;
+}
+const PRESETS={
+ pokemon:{retail:49.99,resale:118.92,days:10,sellout:"hours",restock:40,category:"tcg",condition:"sealed",supply:"scarce",note:"Sample: Pokémon TCG 30th Celebration Elite Trainer Box — retail $49.99 MSRP, resale reference $118.92 TCGplayer market, Dec 4, 2026 board signal; sold out same day, restock waves gone fast. Restock/supply are sample assumptions."},
+ needoh:{retail:5.99,resale:40,days:5,sellout:"hours",restock:50,category:"toys",condition:"sealed",supply:"scarce",note:"Sample: NeeDoh Squishmas Knittens — retail $5.99, resale reference about $40 median listing, Dec 9, 2026 board signal. Restock/supply are sample assumptions."},
+ wicket:{retail:129.99,resale:125,days:30,sellout:"days",restock:10,category:"lego",condition:"sealed",supply:"scarce",note:"Sample: LEGO Star Wars Wicket the Ewok 75430 — retail $129.99 list, resale reference $125 verified marketplace listing, Dec 14, 2026; retiring, sold out at LEGO. Days/restock/supply are sample assumptions."}
+};
+document.querySelectorAll("[data-preset]").forEach(btn=>btn.addEventListener("click",()=>{
+  const p=PRESETS[btn.dataset.preset];
+  for(const k of ["retail","resale","days","sellout","restock","category","condition","supply"])document.getElementById(k).value=p[k];
+  document.getElementById("restock-out").textContent=p.restock+"%";
+  document.getElementById("preset-note").textContent=p.note;
+  render();
+}));
+document.getElementById("restock").addEventListener("input",e=>document.getElementById("restock-out").textContent=e.target.value+"%");
+document.getElementById("calc-form").addEventListener("submit",e=>{e.preventDefault();render();});
+document.getElementById("calc-form").addEventListener("input",render);
+render();
+if(typeof module!=="undefined")module.exports={predict};
+</script>
+</body>
+</html>
