@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto-Buy Rules Simulator — Trendiplace</title>
+<meta name="description" content="Free Trendiplace auto-buy rules simulator: set a max buy price, quantity, fees, shipping, tax, target sell price or markup, and auto-list delay. Simulation only — no card fields, no purchase, no bots or queue-jumping.">
+<link rel="canonical" href="https://trendiplace.com/auto-buy-rules.html">
+<style>
+:root{color-scheme:dark;--bg:#11101d;--panel:#1d1a33;--panel2:#26223f;--text:#fff;--muted:#d8d5ee;--border:#4b4570;--accent:#ffb020;--good:#39d98a;--bad:#ff7a7a;--warn:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:#ffd166}
+:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
+.ux-nav{background:#12101f;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ux-nav .ux-logo{color:#fff;font-weight:900;text-decoration:none;margin-right:8px}
+.ux-nav a.navlink{color:#fff;background:#26223f;border:1px solid #4b4570;border-radius:999px;padding:9px 14px;text-decoration:none;font-weight:700}
+.ux-nav a[aria-current="page"]{background:#fff;color:#17142b}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.4rem 0}
+.lede{color:var(--muted);font-size:1.08rem;max-width:800px}
+.free{display:inline-block;background:#123524;border:1px solid #2e7d52;border-radius:999px;padding:6px 14px;font-weight:800}
+.notice{background:#2a2110;border:1px solid #8a6d1f;border-radius:16px;padding:16px 18px;margin-top:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+input,select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--border);background:#12101f;color:#fff;padding:10px 12px;font-size:1rem}
+.help{color:var(--muted);font-size:.9rem;margin-top:4px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{min-height:46px;border-radius:999px;border:1px solid var(--border);background:var(--panel2);color:#fff;padding:10px 16px;font-weight:800;cursor:pointer}
+button:hover,button:focus{background:#3a3464}
+button.primary{background:linear-gradient(90deg,#ff5a8a,#8b5cf6);border:0;width:100%;margin-top:20px;font-size:1.05rem}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:.9rem}
+.big{font-size:1.35rem;font-weight:900}
+.good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.small{color:var(--muted);font-size:.92rem}
+details{margin-top:18px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px}
+code{background:#12101f;padding:2px 6px;border-radius:6px}
+footer{max-width:1080px;margin:auto;padding:0 16px 36px;color:var(--muted)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.ux-nav a.navlink{flex:1 1 42%;text-align:center}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<nav class="ux-nav" aria-label="Trendiplace"><a class="ux-logo" href="index.html">Trendiplace 🌈</a><a class="navlink" href="index.html">🏠 Home</a><a class="navlink" href="products.html">🛍️ Shop finds</a><a class="navlink" href="demand-boards.html">🔥 Demand Boards</a><a class="navlink" href="resale-waitlist.html">♻️ Sell / Want list</a><a class="navlink" href="partners.html">🤝 Brands &amp; Creators</a><a class="navlink" href="price-trend-calculator.html">📈 Price Trends</a><a class="navlink" href="auto-buy-rules.html" aria-current="page">🛡️ Auto-Buy Rules</a></nav>
+<main>
+<p class="free">Free to use — no account, no fee</p>
+<h1>Auto-buy rules simulator</h1>
+<p class="lede">Plan the guardrails before any future assisted purchase: your max buy price, quantity, fees, shipping, tax, target sell price or markup, and how long to wait before listing. See the most you would authorize, your break-even sell price, and projected contribution.</p>
+
+<div class="notice" role="note">
+<strong>Simulation only.</strong> This page has <strong>no card fields</strong>, stores no payment method, places no order, and reserves nothing. Any future purchase would require explicit human authorization, a payment method tokenized by a licensed processor, retailer terms compliance, and confirmation before charging. <strong>No bots, no queue-jumping, no circumventing purchase limits.</strong>
+</div>
+
+<div class="presets" aria-label="Sample presets">
+<button type="button" data-preset="pokemon">Sample: Pokémon 30th ETB</button>
+<button type="button" data-preset="needoh">Sample: NeeDoh Knittens</button>
+<button type="button" data-preset="wicket">Sample: LEGO Wicket</button>
+</div>
+<p class="small">Samples are planning examples, not offers, listings, or predictions. Change every number to match your own limits.</p>
+
+<div class="grid">
+<section class="card" aria-labelledby="inputs-heading">
+<h2 id="inputs-heading">Your rules</h2>
+<form id="rules-form">
+<label for="retail">Retail price per item ($)</label>
+<input id="retail" name="retail" type="number" min="0.01" step="0.01" value="49.99" required>
+
+<label for="max-buy">Maximum buy price per item ($)</label>
+<input id="max-buy" name="maxBuy" type="number" min="0.01" step="0.01" value="54.99" required>
+<div class="help">Hard ceiling per item before buy-side fees, shipping, and tax. A future rule should stop, not chase, above this price.</div>
+
+<label for="quantity">Quantity</label>
+<input id="quantity" name="quantity" type="number" min="1" max="99" step="1" value="1" required>
+<div class="help">Respect retailer per-person and per-household limits. Quantity never authorizes multiple accounts or limit evasion.</div>
+
+<label for="buy-fee">Buy-side fee (%)</label>
+<input id="buy-fee" name="buyFeePct" type="number" min="0" max="50" step="0.1" value="0" required>
+
+<label for="buy-shipping">Buy shipping for the whole order ($)</label>
+<input id="buy-shipping" name="buyShipping" type="number" min="0" step="0.01" value="6.99" required>
+
+<label for="tax">Estimated tax on merchandise + buy shipping (%)</label>
+<input id="tax" name="taxPct" type="number" min="0" max="30" step="0.1" value="8" required>
+
+<label for="sell-fee">Sell-side fee (%)</label>
+<input id="sell-fee" name="sellFeePct" type="number" min="0" max="90" step="0.1" value="8" required>
+<div class="help">Planning assumption only. No Trendiplace transaction fee is live today.</div>
+
+<label for="sell-shipping">Sell shipping cost per item ($)</label>
+<input id="sell-shipping" name="sellShipping" type="number" min="0" step="0.01" value="7.50" required>
+
+<label for="target-mode">Target basis</label>
+<select id="target-mode" name="targetMode">
+<option value="sell-price" selected>Target sell price per item</option>
+<option value="markup-retail">Target markup over retail</option>
+</select>
+
+<label for="target-sell">Target sell price per item ($)</label>
+<input id="target-sell" name="targetSell" type="number" min="0.01" step="0.01" value="118.92" required>
+
+<label for="target-markup">Target markup over retail (%)</label>
+<input id="target-markup" name="targetMarkupPct" type="number" min="-90" max="1000" step="1" value="138" required>
+<div class="help">Used only when target basis is markup over retail. Example: 100% means twice retail.</div>
+
+<label for="list-delay">Auto-list delay after confirmed possession (days)</label>
+<input id="list-delay" name="listDelayDays" type="number" min="0" max="365" step="1" value="1" required>
+<div class="help">Delay starts only after order confirmation, delivery, condition check, and dated possession proof — never at launch or checkout.</div>
+
+<button class="primary" type="submit">Simulate my rules</button>
+</form>
+</section>
+
+<section class="card" aria-labelledby="results-heading">
+<h2 id="results-heading">Simulation result</h2>
+<div id="results" aria-live="polite"></div>
+</section>
+</div>
+
+<details>
+<summary><strong>How the math works — transparent, no black box</strong></summary>
+<ol>
+<li><code>Merchandise = max buy price × quantity</code></li>
+<li><code>Buy fees = merchandise × buy-side fee %</code></li>
+<li><code>Estimated tax = (merchandise + buy shipping) × tax %</code></li>
+<li><code>Max authorized total = merchandise + buy fees + buy shipping + estimated tax</code></li>
+<li><code>Break-even sell price = (cost per item + sell shipping) ÷ (1 − sell-side fee %)</code></li>
+<li><code>Projected contribution = quantity × [target sell price × (1 − sell-side fee %) − sell shipping] − max authorized total</code></li>
+</ol>
+<p class="small">Contribution is before income tax, returns, refunds, chargebacks, packaging, storage, authentication, support time, price movement during the list delay, and unsold inventory risk. It is not profit, revenue, or a guarantee.</p>
+</details>
+
+<details>
+<summary><strong>Future auto-buy guardrails</strong></summary>
+<ul>
+<li>Human sets the product, max price, quantity, total authorization cap, expiry, and target sell rule in advance.</li>
+<li>Payment method, if ever offered, stays with a licensed processor as a token — never typed into this simulator and never stored by Trendiplace as raw card data.</li>
+<li>One human-paced attempt through normal retailer access. No bots, queue-jumping, CAPTCHA bypass, account farming, or purchase-limit evasion.</li>
+<li>Stop on warning, restriction, price above cap, quantity limit, unexpected fee, or terms conflict. Confirm the exact total before any charge.</li>
+<li>Auto-listing, if ever offered, waits for delivery, condition check, dated possession proof, seller verification, and human approval of the exact listing.</li>
+<li>Essentials, tickets, counterfeit-risk goods, stolen goods, and prohibited categories stay excluded.</li>
+</ul>
+</details>
+</main>
+<footer>
+<p>Trendiplace is partnered with MOVEBERS. Free core, transparent markup, honest counts. Simulation only — no purchase, listing, protection, or payment service is live on this page.</p>
+</footer>
+<script>
+function calculateAutoBuy(input){
+  var retail=+input.retail, maxBuy=+input.maxBuy, quantity=Math.floor(+input.quantity);
+  var buyFeePct=+input.buyFeePct, buyShipping=+input.buyShipping, taxPct=+input.taxPct;
+  var sellFeePct=+input.sellFeePct, sellShipping=+input.sellShipping;
+  var targetMode=input.targetMode, targetSell=+input.targetSell, targetMarkupPct=+input.targetMarkupPct;
+  var listDelayDays=Math.floor(+input.listDelayDays);
+  var warnings=[];
+  if(!(retail>0)||!(maxBuy>0)||!(quantity>=1)||buyShipping<0||sellShipping<0||listDelayDays<0){
+    return {error:'Enter positive prices, a quantity of at least 1, and non-negative shipping and delay values.',warnings:warnings};
+  }
+  if(sellFeePct>=100){return {error:'Sell-side fee must be below 100%.',warnings:warnings};}
+  var merchandise=maxBuy*quantity;
+  var buyFees=merchandise*buyFeePct/100;
+  var tax=(merchandise+buyShipping)*taxPct/100;
+  var maxAuthorizedTotal=merchandise+buyFees+buyShipping+tax;
+  var costPerItem=maxAuthorizedTotal/quantity;
+  var breakEvenSell=(costPerItem+sellShipping)/(1-sellFeePct/100);
+  var resolvedTargetSell=targetMode==='markup-retail'?retail*(1+targetMarkupPct/100):targetSell;
+  if(!(resolvedTargetSell>0)){return {error:'Target sell price must be positive.',warnings:warnings};}
+  var netPerItemAtTarget=resolvedTargetSell*(1-sellFeePct/100)-sellShipping;
+  var projectedContribution=quantity*netPerItemAtTarget-maxAuthorizedTotal;
+  var contributionPerItem=projectedContribution/quantity;
+  var markupOverRetailPct=(resolvedTargetSell/retail-1)*100;
+  var maxBuyPremiumPct=(maxBuy/retail-1)*100;
+
+  if(maxBuy>retail)warnings.push('Your max buy price is '+maxBuyPremiumPct.toFixed(1)+'% above retail. Confirm that premium is intentional before authorizing anything.');
+  if(quantity>2)warnings.push('Quantity is above 2. Check the retailer limit first; never use extra accounts or identities to evade it.');
+  if(resolvedTargetSell<breakEvenSell)warnings.push('Target sell price is below break-even. At these rules the simulation loses money before returns and support costs.');
+  if(markupOverRetailPct>=200)warnings.push('Target markup is 200% or more over retail. Treat demand and sell-through as unproven until real sold prices support it.');
+  if(sellFeePct>=15)warnings.push('Sell-side fee assumption is 15% or higher and materially raises break-even.');
+  if(listDelayDays===0)warnings.push('Zero-day list delay still cannot mean list at launch: wait for delivery, condition check, dated possession proof, and human listing approval.');
+  if(listDelayDays>=30)warnings.push('A 30+ day list delay adds price-movement, storage, return-window, and unsold-inventory risk.');
+  if(maxAuthorizedTotal>=500)warnings.push('Max authorized total is $500 or more. A future rule should require fresh human confirmation at this level.');
+  warnings.push('Human authorization required: this simulation does not buy, reserve, list, or charge anything.');
+  warnings.push('No bots or queue-jumping: any future attempt must use normal human-paced access and stop on warnings or terms conflicts.');
+
+  return {
+    merchandise:merchandise,buyFees:buyFees,tax:tax,maxAuthorizedTotal:maxAuthorizedTotal,
+    costPerItem:costPerItem,breakEvenSell:breakEvenSell,targetSell:resolvedTargetSell,
+    projectedContribution:projectedContribution,contributionPerItem:contributionPerItem,
+    markupOverRetailPct:markupOverRetailPct,maxBuyPremiumPct:maxBuyPremiumPct,
+    listDelayDays:listDelayDays,quantity:quantity,warnings:warnings
+  };
+}
+function money(n){return '$'+n.toFixed(2);}
+function renderAutoBuy(result){
+  var el=document.getElementById('results');
+  if(result.error){el.innerHTML='<p class="bad"><strong>'+result.error+'</strong></p>';return;}
+  var cls=result.projectedContribution>=0?'good':'bad';
+  var rows=[
+    ['Max authorized total',money(result.maxAuthorizedTotal),'Hard simulation cap including buy fees, buy shipping, and estimated tax.'],
+    ['Cost per item',money(result.costPerItem),'Max authorized total divided by quantity.'],
+    ['Break-even sell price',money(result.breakEvenSell),'Per item, after sell-side fee and sell shipping assumption.'],
+    ['Target sell price',money(result.targetSell),result.markupOverRetailPct.toFixed(1)+'% over retail.'],
+    ['Projected contribution',money(result.projectedContribution),'Total at target, before returns, refunds, packaging, storage, and support.'],
+    ['Contribution per item',money(result.contributionPerItem),'Projected contribution divided by quantity.'],
+    ['Auto-list delay',result.listDelayDays+' day'+(result.listDelayDays===1?'':'s'),'Starts only after delivery, condition check, possession proof, and human listing approval.']
+  ];
+  var html='<p class="big '+cls+'">'+money(result.projectedContribution)+' projected contribution</p>';
+  html+='<table><thead><tr><th>Measure</th><th>Result</th><th>Meaning</th></tr></thead><tbody>';
+  rows.forEach(function(r){html+='<tr><td>'+r[0]+'</td><td><strong>'+r[1]+'</strong></td><td>'+r[2]+'</td></tr>';});
+  html+='</tbody></table><h3>Warnings</h3><ul>';
+  result.warnings.forEach(function(w){html+='<li>'+w+'</li>';});
+  html+='</ul><p class="small">Simulation only. No card fields, no purchase, no reservation, no listing, no bot or queue-jumping.</p>';
+  el.innerHTML=html;
+}
+function readAutoBuyForm(){
+  return {
+    retail:document.getElementById('retail').value,
+    maxBuy:document.getElementById('max-buy').value,
+    quantity:document.getElementById('quantity').value,
+    buyFeePct:document.getElementById('buy-fee').value,
+    buyShipping:document.getElementById('buy-shipping').value,
+    taxPct:document.getElementById('tax').value,
+    sellFeePct:document.getElementById('sell-fee').value,
+    sellShipping:document.getElementById('sell-shipping').value,
+    targetMode:document.getElementById('target-mode').value,
+    targetSell:document.getElementById('target-sell').value,
+    targetMarkupPct:document.getElementById('target-markup').value,
+    listDelayDays:document.getElementById('list-delay').value
+  };
+}
+var presets={
+  pokemon:{retail:49.99,maxBuy:54.99,quantity:1,buyFeePct:0,buyShipping:6.99,taxPct:8,sellFeePct:8,sellShipping:7.50,targetMode:'sell-price',targetSell:118.92,targetMarkupPct:138,listDelayDays:1},
+  needoh:{retail:5.99,maxBuy:5.99,quantity:2,buyFeePct:0,buyShipping:4.99,taxPct:8,sellFeePct:8,sellShipping:5.50,targetMode:'sell-price',targetSell:39.95,targetMarkupPct:567,listDelayDays:1},
+  wicket:{retail:129.99,maxBuy:129.99,quantity:1,buyFeePct:0,buyShipping:0,taxPct:8,sellFeePct:8,sellShipping:12,targetMode:'markup-retail',targetSell:125,targetMarkupPct:15,listDelayDays:7}
+};
+function applyPreset(name){
+  var p=presets[name];if(!p)return;
+  document.getElementById('retail').value=p.retail;
+  document.getElementById('max-buy').value=p.maxBuy;
+  document.getElementById('quantity').value=p.quantity;
+  document.getElementById('buy-fee').value=p.buyFeePct;
+  document.getElementById('buy-shipping').value=p.buyShipping;
+  document.getElementById('tax').value=p.taxPct;
+  document.getElementById('sell-fee').value=p.sellFeePct;
+  document.getElementById('sell-shipping').value=p.sellShipping;
+  document.getElementById('target-mode').value=p.targetMode;
+  document.getElementById('target-sell').value=p.targetSell;
+  document.getElementById('target-markup').value=p.targetMarkupPct;
+  document.getElementById('list-delay').value=p.listDelayDays;
+  renderAutoBuy(calculateAutoBuy(readAutoBuyForm()));
+}
+if(typeof document!=='undefined'&&document.getElementById('rules-form')){
+  document.getElementById('rules-form').addEventListener('submit',function(e){e.preventDefault();renderAutoBuy(calculateAutoBuy(readAutoBuyForm()));});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'),function(btn){btn.addEventListener('click',function(){applyPreset(btn.getAttribute('data-preset'));});});
+  renderAutoBuy(calculateAutoBuy(readAutoBuyForm()));
+}
+if(typeof module!=='undefined'&&module.exports){module.exports={calculateAutoBuy:calculateAutoBuy,presets:presets};}
+</script>
+</body>
+</html>
